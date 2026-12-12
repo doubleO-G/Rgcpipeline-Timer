@@ -23,7 +23,9 @@ type TimerState = 'IDLE' | 'RUNNING' | 'PAUSED' | 'OVERAGE';
 
 export default function App() {
   // Viewer Mode Check
-  const isViewer = new URLSearchParams(window.location.search).get('view') === 'true';
+  const isViewer =
+    new URLSearchParams(window.location.search).get('view') === 'true' ||
+    window.location.hostname.startsWith('timer.');
 
   // Timer State
   const [timeLeft, setTimeLeft] = useState(0); // in seconds
